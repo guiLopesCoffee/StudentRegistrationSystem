@@ -97,7 +97,7 @@ public class Main extends javax.swing.JFrame {
         txtAddress.setRows(5);
         jScrollPane2.setViewportView(txtAddress);
 
-        btnConsult.setText("Consult students");
+        btnConsult.setText("Consult Students->");
         btnConsult.addActionListener(this::btnConsultActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

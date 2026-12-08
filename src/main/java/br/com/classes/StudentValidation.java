@@ -22,8 +22,6 @@ public class StudentValidation {
             emptyFields.add("The last name must have a maximum of 200 characters");
         }
         
-        
-        
         //Age
         if (student.getAge() == null ) {
             emptyFields.add("The age is required");
