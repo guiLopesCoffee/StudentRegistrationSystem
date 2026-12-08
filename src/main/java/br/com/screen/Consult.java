@@ -28,39 +28,40 @@ public class Consult extends javax.swing.JFrame {
         loadStudents();
     }
 
+    public void displayStudents(List<Student> students){
+        DefaultTableModel model = (DefaultTableModel) tblConsult.getModel();
+        
+        model.setRowCount(0);
+        
+        for (Student student : students) {
+
+        model.addRow(new Object[]{
+            student.getId(),
+            student.getFirstName(),
+            student.getLastName(),
+            student.getSex(),
+            student.getAge(),
+            student.getPhoneNumber(),
+            student.getAddress()
+        });
+        }
+    }
+    
     public void loadStudents(){
-        
-        StudentDAO dao = new StudentDAO();
-        
+       StudentDAO dao = new StudentDAO();
+       
         try {
-            
             List<Student> students = dao.fildAll();
-            DefaultTableModel model = (DefaultTableModel) tblConsult.getModel();
-            model.setRowCount(0);
-            
-            for (Student student : students){
-                model.addRow(new Object[]{
-                student.getId(),
-                student.getFirstName(),
-                student.getLastName(),
-                student.getSex(),
-                student.getAge(),
-                student.getPhoneNumber(),
-                student.getAddress()
-                });
-            }
+            displayStudents(students);
             
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                 this,
-                "Error loading students: " + e.getMessage(),
-                "Database Error",
-                JOptionPane.ERROR_MESSAGE
+                "Error: " + e.getMessage()
         );
         }
-        
-        
     }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -88,6 +89,7 @@ public class Consult extends javax.swing.JFrame {
         cbConsult.addActionListener(this::cbConsultActionPerformed);
 
         btnFilter.setText("Filter");
+        btnFilter.addActionListener(this::btnFilterActionPerformed);
 
         tblConsult.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -176,6 +178,80 @@ public class Consult extends javax.swing.JFrame {
         m.setVisible(true);
         dispose();
     }//GEN-LAST:event_btnStudentActionPerformed
+
+    private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterActionPerformed
+        StudentDAO dao = new StudentDAO();
+        
+        String search = txtConsult.getText().trim();
+        
+        if (search.isEmpty()){
+            loadStudents();
+            return;
+        }
+        
+        try {
+            List<Student> students;
+            
+            String filter = cbConsult.getSelectedItem().toString();
+            
+            switch (filter){
+                case "ID":
+                    try {
+                        int id = Integer.parseInt(search);
+                        students = dao.findById(id);
+                    } catch (NumberFormatException e) {
+                        JOptionPane.showMessageDialog(
+                            this,
+                            "Enter a valid ID.",
+                            "Invalid Search",
+                            JOptionPane.WARNING_MESSAGE
+                        );
+                        return;
+                    }
+                    break;
+                case "First Name":
+                    students = dao.findByFirstName(search);
+                    break;
+                
+                case "Last Name":
+                    students = dao.findByLastName(search);
+                    break;
+                    
+                case "Sex":
+                    students = dao.findBySex(search);
+                    break;
+                
+                case "Phone Number":
+                    students = dao.findByPhoneNumber(search);
+                    break;
+                
+                case "Address":
+                    students = dao.findByAddress(search);
+                    break;
+                    
+                default:
+                    return;
+            }
+            displayStudents(students);
+            
+            if (students.isEmpty()){
+                 JOptionPane.showMessageDialog(
+                    this,
+                    "No students found.",
+                    "Search Result",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+            }
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Error: " + e.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+        }
+    }//GEN-LAST:event_btnFilterActionPerformed
 
     /**
      * @param args the command line arguments
