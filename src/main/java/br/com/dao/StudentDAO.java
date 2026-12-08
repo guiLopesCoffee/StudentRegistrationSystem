@@ -34,10 +34,18 @@ public class StudentDAO {
         
         try {
             em.getTransaction().begin();
-            em.remove(student);
+            
+            Student studentToDelete = em.find(Student.class, student.getId());
+            if (studentToDelete != null){
+                em.remove(studentToDelete);
+            }
+            
             em.getTransaction().commit();
         } catch (Exception e) {
-            em.getTransaction().rollback();
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
         } finally {
             em.close();
         }
