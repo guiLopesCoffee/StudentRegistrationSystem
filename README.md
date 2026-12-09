@@ -1,4 +1,4 @@
-Student Registration System | Java, Swing, JPA, Hibernate & MySQL
+<h1>Student Registration System | Java, Swing, JPA, Hibernate & MySQL</h1>
 
 Desenvolvi um sistema desktop de cadastro e gerenciamento de estudantes utilizando Java, com interface gráfica construída através do Java Swing
 e persistência de dados utilizando JPA, Hibernate e MySQL.
