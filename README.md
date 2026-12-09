@@ -7,9 +7,9 @@ integração entre aplicações Java e bancos de dados relacionais, além de apl
 
 Principais funcionalidades implementadas:
 
-• Cadastro de estudantes com informações pessoais.
-• Consulta e exibição de registros em tabelas utilizando `JTable`.
-• Pesquisa dinâmica por diferentes critérios: ID, nome, sobrenome, sexo, telefone e endereço.
+- Cadastro de estudantes com informações pessoais.
+- Consulta e exibição de registros em tabelas utilizando `JTable`.
+- Pesquisa dinâmica por diferentes critérios: ID, nome, sobrenome, sexo, telefone e endereço.
 • Exclusão de registros diretamente pela interface gráfica.
 • Validação de dados antes da inserção, incluindo campos obrigatórios, limites de caracteres e formato de telefone.
 • Integração com banco de dados MySQL para armazenamento persistente das informações.
